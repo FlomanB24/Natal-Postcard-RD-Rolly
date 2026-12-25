@@ -145,6 +145,16 @@ article.opened .address{margin-block:1%}
  .opened .closing{margin-right:12%}
  .letter{gap:2px}
 }
+/* Leave breathing room above the recipient on both sides of the postcard. */
+article .address{padding-top:clamp(14px,3svh,32px)}
+article.opened .address{padding-top:clamp(10px,2svh,22px)}
+@media(max-width:800px) and (orientation:portrait), (max-aspect-ratio:4/5){
+ article:not(.opened) .address{padding-top:clamp(24px,4.5svh,46px)}
+ article.opened .address{padding-top:clamp(14px,2.5svh,26px)}
+}
+@media(orientation:landscape) and (max-height:540px){
+ article .address,article.opened .address{padding-top:2svh}
+}
 </style>
 </head>
 <body>
